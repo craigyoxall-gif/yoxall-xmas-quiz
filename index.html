@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yoxall Christmas Family Quiz 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-evergreen: #0a2018;
+      --bg-card: #123326;
+      --bg-burgundy: #5e1924;
+      --gold: #e5b85c;
+      --gold-light: #f7d98e;
+      --cream: #f8f1e1;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #174232 0%, #0a2018 55%, #06140f 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-serif-display { font-family: 'Playfair Display', serif; }
+    .festive-card {
+      background: linear-gradient(145deg, rgba(18, 51, 38, 0.94), rgba(10, 32, 24, 0.96));
+      border: 1.5px solid rgba(229, 184, 92, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(247, 217, 142, 0.15);
+    }
+    .burgundy-card {
+      background: linear-gradient(145deg, #6f1f2b, #4a121b);
+      border: 1.5px solid rgba(229, 184, 92, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .gold-ring {
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 18px rgba(229, 184, 92, 0.4);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #f7d98e 0%, #e5b85c 50%, #c8963e 100%);
+      color: #14261e;
+      box-shadow: 0 6px 20px rgba(229, 184, 92, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-gold:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-subtle {
+      background: rgba(248, 241, 225, 0.08);
+      border: 1px solid rgba(229, 184, 92, 0.3);
+      color: var(--cream);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-subtle:hover { background: rgba(248, 241, 225, 0.16); border-color: var(--gold-light); }
+    .bonus-banner {
+      background: linear-gradient(90deg, #9b2226, #e5b85c, #9b2226);
+      background-size: 200% auto;
+      color: #0a2018;
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: 200% center; } }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.28s ease-out; }
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+    @keyframes bannerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .banner-marquee {
+      display: flex;
+      width: max-content;
+      animation: bannerScroll 30s linear infinite;
+    }
+    .banner-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="relative">
+  <!-- Subtle Snow Layer -->
+  <div id="snow-layer" aria-hidden="true"></div>
+
+  <!-- =========================
+       MAIN LAPTOP QUIZ APP
+       ========================= -->
+  <div id="host-app" class="relative z-10 max-w-7xl mx-auto px-4 py-4 sm:py-6 flex flex-col gap-5">
+    <!-- Header -->
+    <header class="festive-card rounded-3xl p-4 sm:p-5 flex flex-col items-center gap-4 text-center">
+      <!-- Title & Host Info above banner -->
+      <div class="flex flex-col items-center gap-1">
+        <div class="flex items-center justify-center gap-3">
+          <span class="text-2xl sm:text-3xl">🎄</span>
+          <h1 class="font-serif-display text-2xl sm:text-4xl font-extrabold text-[#f7d98e] leading-tight">
+            Yoxall Christmas Family Quiz 2026
+          </h1>
+          <span class="text-2xl sm:text-3xl">🎄</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[#f8f1e1]/80 font-semibold">
+          Hosted by Craig • <span id="header-player-count" class="text-[#6ee7b7] font-bold">5 players ready</span>
+        </p>
+      </div>
+
+      <!-- Main Family Banner Image -->
+      <div class="w-full rounded-2xl overflow-hidden border-2 border-[#e5b85c]/45 shadow-lg bg-[#06140f] relative">
+        <div id="banner-carousel-track" class="banner-marquee items-center">
+          <div class="py-10 px-6 text-center text-sm text-[#f7d98e]/80 font-semibold whitespace-nowrap">
+            Loading banner images… Place <code>banner1.jpg</code>, <code>banner2.jpg</code>, etc. in the same folder as <code>index.html</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons underneath banner -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1">
+        <button onclick="quiz.openQrModal()" class="btn-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          📱 Scan QR to Assign Phone (<span id="header-phone-count">0</span>)
+        </button>
+        <button onclick="quiz.backToSetup()" class="btn-subtle px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+          👥 Change Players
+        </button>
+        <button onclick="quiz.openManageModal()" class="btn-subtle px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+          ⚙️ Manage Questions &amp; Photos
+        </button>
+        <button onclick="quiz.confirmResetGame()" class="btn-subtle px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+          ↺ Reset Game
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Layout: Stage + Always-Visible Leaderboard -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left Main Stage -->
+      <div class="lg:col-span-8 flex flex-col gap-5">
+
+        <!-- PHASE 0: SETUP / CHECK-IN LOBBY -->
+        <section id="view-setup" class="festive-card rounded-3xl p-6 sm:p-8 animate-pop flex flex-col gap-6">
+          <div class="burgundy-card rounded-3xl p-6 text-center">
+            <p class="text-xs uppercase tracking-[0.2em] font-extrabold text-[#f7d98e] mb-1">Welcome</p>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#f8f1e1]">Who's Playing Today?</h2>
+            <p class="text-sm text-[#f8f1e1]/80 mt-2 max-w-lg mx-auto">
+              Tick each family member who is playing today, then have them <strong>assign their phone to their player via the QR code</strong>. Anyone left unticked will be skipped.
+            </p>
+          </div>
+
+          <!-- Inline QR Sign-In Strip -->
+          <div class="rounded-2xl p-4 sm:p-5 bg-[#0a2018]/90 border-2 border-[#e5b85c]/45 flex flex-col sm:flex-row items-center gap-5">
+            <button type="button" onclick="quiz.openQrModal()" class="bg-white p-2.5 rounded-2xl shadow-lg cursor-pointer hover:scale-105 transition-transform shrink-0" title="Click to enlarge QR code">
+              <div id="setup-qr-mini" class="w-28 h-28 flex items-center justify-center"></div>
+            </button>
+            <div class="flex-1 text-center sm:text-left">
+              <p class="text-xs uppercase tracking-widest font-extrabold text-[#f7d98e]">Assign Your Phone</p>
+              <h3 class="font-serif-display text-xl sm:text-2xl font-bold text-[#f8f1e1]">Scan the QR code to join</h3>
+              <p class="text-xs text-[#f8f1e1]/75 mt-1">
+                Room Code: <span id="setup-room-code" class="font-mono font-extrabold text-[#f7d98e] text-sm px-2 py-0.5 rounded bg-[#06140f] border border-[#e5b85c]/40">----</span>
+                • <span id="setup-phone-status" class="text-[#6ee7b7] font-bold">0 phones signed in</span>
+              </p>
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-3">
+                <button type="button" onclick="quiz.openQrModal()" class="btn-subtle px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🔍 Enlarge QR Code</button>
+                <button type="button" onclick="quiz.openPlayerTab()" class="btn-subtle px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">📱 Open Phone View</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="setup-host-card" class="rounded-2xl p-4 bg-[#0a2018]/85 border-2 border-[#e5b85c]/45 flex items-center justify-between gap-4"></div>
+
+          <div id="setup-player-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+          <!-- Game Duration Selector -->
+          <div class="rounded-2xl p-4 sm:p-5 bg-[#0a2018]/75 border border-[#e5b85c]/25 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-serif-display text-lg font-bold text-[#f7d98e]">⏱️ Game Timer</h3>
+                <p class="text-xs text-[#f8f1e1]/70">Choose how long the quiz should last. When time runs out, the game ends!</p>
+              </div>
+              <span id="setup-duration-label" class="text-xs font-extrabold text-[#6ee7b7] bg-[#123c2b] px-3 py-1 rounded-full border border-[#6ee7b7]/30">30 min</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="quiz.setGameDuration(15)" data-dur="15" class="dur-btn btn-subtle px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">15 min</button>
+              <button type="button" onclick="quiz.setGameDuration(30)" data-dur="30" class="dur-btn btn-gold px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">30 min</button>
+              <button type="button" onclick="quiz.setGameDuration(45)" data-dur="45" class="dur-btn btn-subtle px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">45 min</button>
+              <button type="button" onclick="quiz.setGameDuration(60)" data-dur="60" class="dur-btn btn-subtle px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">60 min</button>
+              <button type="button" onclick="quiz.setGameDuration(90)" data-dur="90" class="dur-btn btn-subtle px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">90 min</button>
+              <div class="flex items-center gap-1.5 ml-auto">
+                <input id="custom-duration-input" type="number" min="1" max="240" placeholder="Custom"
+                  onchange="quiz.setGameDuration(this.value)"
+                  class="w-20 px-2.5 py-2 rounded-xl bg-[#06140f] border border-[#e5b85c]/30 text-xs text-[#f8f1e1] placeholder-[#f8f1e1]/40 focus:outline-none focus:border-[#f7d98e]" />
+                <span class="text-xs text-[#f8f1e1]/60 font-bold">min</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#e5b85c]/20">
+            <p id="setup-validation-msg" class="text-xs font-bold text-[#f7d98e]"></p>
+            <button id="btn-start-quiz" onclick="quiz.startGame()" class="btn-gold px-8 py-3.5 rounded-2xl font-extrabold text-base cursor-pointer">
+              Start Quiz →
+            </button>
+          </div>
+        </section>
+
+        <!-- PHASE A: TURN & PERSON SELECTION -->
+        <section id="view-select-person" class="hidden festive-card rounded-3xl p-6 sm:p-8 animate-pop flex flex-col gap-6">
+          <div class="burgundy-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+            <div id="turn-avatar" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden gold-ring shrink-0 bg-[#123326]"></div>
+            <div class="text-center sm:text-left flex-1">
+              <p class="text-xs uppercase tracking-[0.2em] font-extrabold text-[#f7d98e] mb-1">Current Turn</p>
+              <h2 id="turn-headline" class="font-serif-display text-3xl sm:text-4xl font-bold text-[#f8f1e1]">
+                It's Vickie's turn!
+              </h2>
+              <p id="turn-subtext" class="text-sm text-[#f8f1e1]/85 mt-1.5">
+                Pick a family member below to ask a question about them.
+              </p>
+            </div>
+          </div>
+
+          <div id="select-bonus-banner" class="hidden rounded-2xl px-5 py-3 text-center bonus-banner font-extrabold text-sm sm:text-base tracking-wide uppercase shadow-lg">
+            ✨ BONUS ROUND ACTIVE — 2× POINT POT (200 PTS)! ✨
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif-display text-xl font-bold text-[#f7d98e]">Choose a Family Member</h3>
+              <span class="text-xs font-bold text-[#f8f1e1]/60">Click a card to pick their topic</span>
+            </div>
+            <div id="person-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          </div>
+        </section>
+
+        <!-- PHASE B: TOPIC SELECTION -->
+        <section id="view-select-topic" class="hidden festive-card rounded-3xl p-6 sm:p-8 animate-pop flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="quiz.backToPeople()" class="btn-subtle px-4 py-2 rounded-xl text-sm font-bold cursor-pointer">← Back</button>
+            <div class="text-sm font-bold text-[#f7d98e]" id="topic-chooser-label">Picking a topic...</div>
+          </div>
+
+          <div class="burgundy-card rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+            <div id="topic-subject-avatar" class="w-24 h-24 rounded-full overflow-hidden gold-ring shrink-0"></div>
+            <div>
+              <p class="text-xs uppercase tracking-widest font-extrabold text-[#f7d98e]">Step 2 • Pick a Topic</p>
+              <h2 id="topic-subject-name" class="font-serif-display text-3xl sm:text-4xl font-bold text-[#f8f1e1]">About Steve</h2>
+              <p id="topic-subject-role" class="text-sm font-bold text-[#f8f1e1]/80 mt-1.5"></p>
+            </div>
+          </div>
+
+          <div id="topic-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- PHASE C: ACTIVE QUESTION & GRADING -->
+        <section id="view-question" class="hidden festive-card rounded-3xl p-6 sm:p-8 animate-pop flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="quiz.cancelQuestionToTopic()" class="btn-subtle px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">← Change Topic</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="q-topic-badge" class="px-3 py-1 rounded-full bg-[#0a2018] border border-[#e5b85c]/40 text-xs font-extrabold text-[#f7d98e]">Topic</span>
+              <button type="button" onclick="quiz.toggleBonusRound()" id="q-pot-badge" class="px-3 py-1 rounded-full bg-[#5e1924] border border-[#e5b85c]/50 text-xs font-extrabold text-[#f7d98e] cursor-pointer hover:brightness-110" title="Click to toggle 2x Bonus Round">Pot: 100 pts</button>
+              <span id="q-timer-badge" class="px-3 py-1 rounded-full bg-[#123c2b] border border-[#6ee7b7]/40 text-xs font-extrabold text-[#6ee7b7] font-mono">30s</span>
+            </div>
+          </div>
+
+          <div class="burgundy-card rounded-3xl p-5 sm:p-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              <!-- Left Column: Whose turn it is -->
+              <div class="md:col-span-3 flex flex-col items-center text-center gap-2">
+                <p class="text-[11px] uppercase tracking-widest font-extrabold text-[#f7d98e]">Whose Turn</p>
+                <div id="q-chooser-avatar" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden gold-ring bg-[#123326] shrink-0"></div>
+                <p id="q-chooser-name" class="font-serif-display text-lg sm:text-xl font-bold text-[#f8f1e1]"></p>
+              </div>
+
+              <!-- Middle Column: Question & Reveal Button -->
+              <div class="md:col-span-6 text-center flex flex-col items-center">
+                <p id="q-context-label" class="text-xs uppercase tracking-widest font-extrabold text-[#f7d98e] mb-2">Question</p>
+                <div class="mt-5 w-full flex flex-col items-center gap-2.5">
+                  <button id="btn-reveal-player-answers" onclick="quiz.revealPlayerAnswers()" class="btn-subtle border-[#6ee7b7]/60 text-[#6ee7b7] px-6 py-2.5 rounded-2xl font-extrabold text-sm cursor-pointer">
+                    👀 Reveal Answers from Players
+                  </button>
+                  <button id="btn-reveal-answer" onclick="quiz.revealAnswer()" class="btn-gold px-7 py-3 rounded-2xl font-extrabold text-base cursor-pointer">
+                    🎁 Reveal Official Answer
+                  </button>
+                  <div id="q-answer-box" class="hidden mt-2 p-4 rounded-2xl bg-[#0a2018]/90 border-2 border-[#e5b85c] animate-pop w-full">
+                    <p class="text-[11px] uppercase tracking-widest font-extrabold text-[#f7d98e] mb-1">Correct Answer</p>
+                    <p id="q-answer-text" class="text-xl sm:text-2xl font-extrabold text-[#f8f1e1]"></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Who the question is about -->
+              <div class="md:col-span-3 flex flex-col items-center text-center gap-2">
+                <p class="text-[11px] uppercase tracking-widest font-extrabold text-[#f7d98e]">Question About</p>
+                <div id="q-subject-avatar" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden gold-ring bg-[#123326] shrink-0"></div>
+                <p id="q-subject-name" class="font-serif-display text-lg sm:text-xl font-bold text-[#f8f1e1]"></p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif-display text-xl font-bold text-[#f7d98e]">Player Submissions &amp; Grading</h3>
+              <span id="q-sub-count" class="text-xs font-extrabold text-[#6ee7b7]">0 / 0 answered</span>
+            </div>
+            <div id="grading-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button onclick="quiz.awardPointsAndShowResults()" class="btn-gold px-7 py-3 rounded-2xl font-extrabold text-base cursor-pointer">
+              Award Points &amp; Show Results →
+            </button>
+          </div>
+        </section>
+
+        <!-- PHASE D: ROUND RESULTS -->
+        <section id="view-results" class="hidden festive-card rounded-3xl p-6 sm:p-8 animate-pop flex flex-col gap-6">
+          <div class="text-center">
+            <p class="text-xs uppercase tracking-widest font-extrabold text-[#f7d98e]">Round Complete</p>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#f8f1e1] mt-1">Points Awarded!</h2>
+            <p id="results-summary" class="text-sm text-[#f8f1e1]/80 mt-2"></p>
+          </div>
+          <div id="results-list" class="flex flex-col gap-3"></div>
+          <div class="flex justify-center pt-2">
+            <button onclick="quiz.nextTurn()" class="btn-gold px-8 py-3.5 rounded-2xl font-extrabold text-base cursor-pointer">
+              Next Player's Turn →
+            </button>
+          </div>
+        </section>
+
+        <!-- PHASE E: PODIUM -->
+        <section id="view-podium" class="hidden festive-card rounded-3xl p-8 text-center animate-pop flex flex-col items-center gap-6">
+          <div class="text-5xl">🏆🎄</div>
+          <h2 class="font-serif-display text-4xl sm:text-5xl font-extrabold text-[#f7d98e]">Merry Christmas!</h2>
+          <p class="text-sm text-[#f8f1e1]/80 max-w-md">Here are the final family standings and insights from tonight's quiz.</p>
+          <div id="podium-list" class="w-full max-w-lg flex flex-col gap-3"></div>
+          <div class="w-full max-w-2xl text-left flex flex-col gap-3 pt-4 border-t border-[#e5b85c]/25">
+            <div class="text-center">
+              <p class="text-xs uppercase tracking-widest font-extrabold text-[#f7d98e]">Family Metrics</p>
+              <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#f8f1e1]">Who Knows Who Best?</h3>
+            </div>
+            <div id="podium-insights" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+          <button onclick="quiz.confirmResetGame()" class="btn-gold px-7 py-3 rounded-2xl font-extrabold cursor-pointer">Play Again</button>
+        </section>
+
+        <!-- PHASE F: GAME OVER (TIME'S UP) -->
+        <section id="view-gameover" class="hidden festive-card rounded-3xl p-8 sm:p-12 text-center animate-pop flex flex-col items-center gap-6">
+          <div class="text-6xl animate-bounce">⏰</div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] font-extrabold text-[#f7d98e] mb-2">Time's Up!</p>
+            <h2 class="font-serif-display text-4xl sm:text-6xl font-extrabold text-[#f8f1e1]">Game Over!</h2>
+            <p class="text-sm sm:text-base text-[#f8f1e1]/80 mt-3 max-w-md mx-auto">
+              The Christmas Quiz timer has hit zero! Ready to see the final scores and who knows each other best?
+            </p>
+          </div>
+          <button onclick="quiz.renderPodium()" class="btn-gold px-9 py-4 rounded-2xl font-extrabold text-lg cursor-pointer shadow-2xl">
+            🏆 See Final Results &amp; Insights →
+          </button>
+        </section>
+      </div>
+
+      <!-- Right Sidebar: Always-Visible Real-Time Leaderboard -->
+      <aside class="lg:col-span-4 festive-card rounded-3xl p-5 flex flex-col gap-4 lg:sticky lg:top-5">
+        <!-- Always-Visible Game Timer -->
+        <div id="game-timer-card" class="rounded-2xl p-4 bg-[#0a2018]/90 border border-[#e5b85c]/35 text-center transition-all duration-300">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-widest font-extrabold text-[#f7d98e] mb-1">
+            <span>⏱️ Game Time Left</span>
+            <span id="game-timer-status" class="text-[#6ee7b7]">Ready</span>
+          </div>
+          <div id="game-timer-display" class="font-mono font-extrabold text-3xl text-[#f8f1e1] tracking-wider transition-all duration-300">30:00</div>
+        </div>
+
+        <div class="flex items-center justify-between border-b border-[#e5b85c]/25 pb-3">
+          <div>
+            <h2 class="font-serif-display text-2xl font-bold text-[#f7d98e]">Live Leaderboard</h2>
+            <p class="text-[11px] font-bold text-[#f8f1e1]/60">Updates in real time</p>
+          </div>
+          <div class="text-right">
+            <div class="text-xs font-extrabold text-[#6ee7b7]" id="sidebar-q-left">90 left</div>
+            <div class="text-[10px] text-[#f8f1e1]/50">questions</div>
+          </div>
+        </div>
+
+        <div id="leaderboard-list" class="flex flex-col gap-2.5"></div>
+
+        <div class="mt-2 pt-3 border-t border-[#e5b85c]/20 flex items-center gap-3">
+          <div id="host-badge-avatar" class="w-11 h-11 rounded-full overflow-hidden border-2 border-[#e5b85c] shrink-0"></div>
+          <div class="text-xs">
+            <div class="font-extrabold text-[#f7d98e]">Craig (Quiz Host)</div>
+            <div class="text-[#f8f1e1]/65"><span id="host-q-left">15</span> questions left about Craig</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- =========================
+       ENLARGED QR CODE MODAL
+       ========================= -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="festive-card rounded-3xl p-6 max-w-md w-full flex flex-col items-center text-center gap-4 animate-pop">
+      <div class="w-full flex items-center justify-between">
+        <h2 class="font-serif-display text-2xl font-bold text-[#f7d98e]">Assign Your Phone</h2>
+        <button onclick="quiz.closeQrModal()" class="btn-subtle px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">✕ Close</button>
+      </div>
+      <p class="text-xs text-[#f8f1e1]/80">Scan this QR code with your phone camera to pick your name and answer on your phone.</p>
+      <div class="bg-white p-4 rounded-3xl shadow-2xl">
+        <div id="qr-modal-code" class="flex items-center justify-center"></div>
+      </div>
+      <div class="text-sm font-bold text-[#f8f1e1]">
+        Room Code: <span id="qr-modal-room" class="font-mono text-[#f7d98e] text-lg tracking-widest">----</span>
+      </div>
+      <div class="w-full text-left flex flex-col gap-1.5">
+        <label class="text-[11px] font-bold text-[#f7d98e]">Join Link (edit if using a local IP like http://192.168.1.x:8000)</label>
+        <input id="qr-base-url-input" type="text" onchange="quiz.updateQrBaseUrl(this.value)"
+          class="w-full px-3 py-2 rounded-xl bg-[#06140f] border border-[#e5b85c]/35 text-xs text-[#f8f1e1]" />
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2 w-full">
+        <button onclick="quiz.copyJoinLink()" class="btn-gold px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer">📋 Copy Link</button>
+        <button onclick="quiz.openPlayerTab()" class="btn-subtle px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">📱 Open Phone View</button>
+      </div>
+      <p id="qr-copy-feedback" class="text-[11px] text-[#6ee7b7] font-bold h-4"></p>
+    </div>
+  </div>
+
+  <!-- =========================
+       MOBILE PHONE / PLAYER VIEW
+       ========================= -->
+  <div id="player-app" class="hidden relative z-10 max-w-md mx-auto px-4 py-6 min-h-screen flex flex-col gap-4">
+    <div class="festive-card rounded-3xl p-4 flex items-center justify-between gap-3">
+      <div>
+        <div class="font-serif-display text-xl font-bold text-[#f7d98e]">🎄 Yoxall Xmas Quiz</div>
+        <div class="flex items-center gap-1.5 text-xs text-[#f8f1e1]/75 mt-0.5">
+          <span id="pv-conn-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="pv-conn-text">Connecting to Host...</span>
+        </div>
+      </div>
+      <button onclick="playerApp.switchPlayer()" class="btn-subtle px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Switch</button>
+    </div>
+
+    <!-- Step 1: Pick who you are -->
+    <div id="pv-pick-player" class="festive-card rounded-3xl p-5 flex flex-col gap-4">
+      <div class="text-center">
+        <h2 class="font-serif-display text-2xl font-bold text-[#f8f1e1]">Who are you?</h2>
+        <p class="text-xs text-[#f8f1e1]/75 mt-1">Tap your name to assign this phone to your player.</p>
+      </div>
+      <div id="pv-player-grid" class="grid grid-cols-2 gap-3"></div>
+    </div>
+
+    <!-- Step 2: Active player area -->
+    <div id="pv-active-area" class="hidden flex flex-col gap-4">
+      <div class="burgundy-card rounded-3xl p-4 flex items-center gap-3">
+        <div id="pv-me-avatar" class="w-14 h-14 rounded-full overflow-hidden gold-ring shrink-0"></div>
+        <div>
+          <div id="pv-me-name" class="font-serif-display text-2xl font-bold text-[#f8f1e1]"></div>
+          <div id="pv-me-score" class="text-xs font-extrabold text-[#f7d98e]">0 pts</div>
+        </div>
+      </div>
+
+      <!-- Waiting screen -->
+      <div id="pv-waiting" class="festive-card rounded-3xl p-6 text-center flex flex-col items-center gap-2">
+        <div id="pv-wait-emoji" class="text-4xl">⏳</div>
+        <h3 id="pv-wait-title" class="font-serif-display text-2xl font-bold text-[#f8f1e1]">You're signed in &amp; ready!</h3>
+        <p id="pv-wait-sub" class="text-xs text-[#f8f1e1]/75">Waiting for the quiz to begin...</p>
+      </div>
+
+      <!-- Choose a person (Main Player turn) -->
+      <div id="pv-choose-person" class="hidden festive-card rounded-3xl p-5 flex flex-col gap-3">
+        <div class="text-center">
+          <span class="px-3 py-1 rounded-full bg-[#e5b85c] text-[#14261e] text-[10px] uppercase font-extrabold">Your Turn • Main Player</span>
+          <h3 class="font-serif-display text-2xl font-bold text-[#f7d98e] mt-2">Choose a Family Member</h3>
+        </div>
+        <div id="pv-choose-person-grid" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Choose a theme (Main Player turn) -->
+      <div id="pv-choose-topic" class="hidden festive-card rounded-3xl p-5 flex flex-col gap-3">
+        <div class="text-center">
+          <span class="px-3 py-1 rounded-full bg-[#e5b85c] text-[#14261e] text-[10px] uppercase font-extrabold">Step 2 • Pick Theme</span>
+          <h3 id="pv-choose-topic-title" class="font-serif-display text-xl font-bold text-[#f7d98e] mt-2">Pick a topic</h3>
+        </div>
+        <div id="pv-choose-topic-grid" class="flex flex-col gap-2.5"></div>
+      </div>
+
+      <!-- Sit out screen (Question is about you) -->
+      <div id="pv-sitout" class="hidden festive-card rounded-3xl p-6 text-center flex flex-col items-center gap-2">
+        <div class="text-4xl">☕</div>
+        <h3 class="font-serif-display text-2xl font-bold text-[#f7d98e]">This one is about YOU!</h3>
+        <p class="text-xs text-[#f8f1e1]/75">Sit back and relax while everyone else tries to guess.</p>
+      </div>
+
+      <!-- Answer question screen -->
+      <div id="pv-question" class="hidden festive-card rounded-3xl p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <span id="pv-q-badge" class="px-3 py-1 rounded-full bg-[#e5b85c] text-[#14261e] text-[10px] uppercase font-extrabold">Answer</span>
+          <span id="pv-q-timer" class="font-mono font-extrabold text-sm text-[#6ee7b7]">30s</span>
+        </div>
+        <h3 id="pv-q-text" class="font-serif-display text-xl font-bold text-[#f8f1e1] leading-snug"></h3>
+        <div id="pv-answer-form" class="flex flex-col gap-2.5">
+          <input id="pv-answer-input" type="text" placeholder="Type your answer here..."
+            onkeydown="if(event.key==='Enter') playerApp.submitAnswer()"
+            class="w-full px-4 py-3 rounded-2xl bg-[#06140f] border border-[#e5b85c]/40 text-sm text-[#f8f1e1] placeholder-[#f8f1e1]/40 focus:outline-none focus:border-[#f7d98e]" />
+          <button onclick="playerApp.submitAnswer()" class="btn-gold w-full py-3 rounded-2xl font-extrabold text-base cursor-pointer">
+            🔒 Lock In Answer
+          </button>
+        </div>
+        <div id="pv-answer-locked" class="hidden rounded-2xl p-4 bg-[#123c2b] border border-[#6ee7b7]/50 text-center">
+          <div class="text-lg font-extrabold text-[#6ee7b7]">✓ Answer locked in!</div>
+          <div id="pv-locked-text" class="text-xs text-[#f8f1e1]/85 mt-1"></div>
+          <div class="text-[11px] text-[#f8f1e1]/60 mt-1">Waiting for Host to reveal answers...</div>
+        </div>
+      </div>
+
+      <!-- Round result screen -->
+      <div id="pv-result" class="hidden festive-card rounded-3xl p-6 text-center flex flex-col items-center gap-2">
+        <div id="pv-res-emoji" class="text-5xl">🎉</div>
+        <h3 id="pv-res-status" class="font-serif-display text-2xl font-bold text-[#f8f1e1]"></h3>
+        <div id="pv-res-pts" class="text-3xl font-extrabold text-[#6ee7b7]">+0 pts</div>
+        <div class="text-xs text-[#f8f1e1]/75">Official answer: <span id="pv-res-official" class="font-bold text-[#f7d98e]"></span></div>
+        <div id="pv-res-rank" class="text-xs font-bold text-[#f8f1e1]/65 mt-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       MANAGE QUESTIONS & PHOTOS MODAL
+       ========================= -->
+  <div id="manage-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="festive-card rounded-3xl p-5 sm:p-6 max-w-4xl w-full max-h-[90vh] flex flex-col gap-4 animate-pop">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="font-serif-display text-2xl font-bold text-[#f7d98e]">Manage Questions &amp; Photos</h2>
+        <button onclick="quiz.closeManageModal()" class="btn-subtle px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">✕ Close</button>
+      </div>
+      <div id="manage-tabs" class="flex flex-wrap gap-2"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0a2018]/70 p-3 rounded-2xl border border-[#e5b85c]/25">
+        <div class="flex items-center gap-3">
+          <div id="manage-avatar-preview" class="w-12 h-12 rounded-full overflow-hidden border-2 border-[#e5b85c]"></div>
+          <div>
+            <div id="manage-person-title" class="font-bold text-sm text-[#f7d98e]">Craig</div>
+            <label class="text-[11px] font-bold text-[#6ee7b7] cursor-pointer underline">
+              Upload Photo
+              <input id="manage-photo-input" type="file" accept="image/*" class="hidden" onchange="quiz.handlePhotoUpload(event)" />
+            </label>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="quiz.exportData()" class="btn-subtle px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Export JSON</button>
+          <label class="btn-subtle px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+            Import JSON
+            <input type="file" accept="application/json" class="hidden" onchange="quiz.importData(event)" />
+          </label>
+        </div>
+      </div>
+      <div id="manage-q-list" class="overflow-y-auto flex-1 flex flex-col gap-2 pr-1"></div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // DATA & CONSTANTS
+    // ============================================================
+    const STORAGE_KEY = 'christmas_family_quiz_v3';
+
+    // Fun reaction GIFs grouped by result type (exact, partial, wrong)
+    const REACTION_GIFS = {
+      exact: [
+        'https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif',
+        'https://media.giphy.com/media/111ebonMs90YLu/giphy.gif',
+        'https://media.giphy.com/media/g9582DNuQppxC/giphy.gif',
+        'https://media.giphy.com/media/26tPplGWjN0xLybiU/giphy.gif',
+        'https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif',
+        'https://media.giphy.com/media/kyLYXonQYYfwYDIeZl/giphy.gif',
+        'https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif',
+        'https://media.giphy.com/media/artj92V8o75VPL7AeQ/giphy.gif',
+        'https://media.giphy.com/media/Is1O1TWV0LEJi/giphy.gif',
+        'https://media.giphy.com/media/xT8qBepJQzUjXpeWU8/giphy.gif',
+        'https://media.giphy.com/media/ely3apij36BJhoZ234/giphy.gif',
+        'https://media.giphy.com/media/3oz8xAFtqoOUUrsh7W/giphy.gif'
+      ],
+      partial: [
+        'https://media.giphy.com/media/3o7buirYcmV5nSwIRW/giphy.gif',
+        'https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif',
+        'https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif',
+        'https://media.giphy.com/media/l3q2K5jinAlChoCLS/giphy.gif',
+        'https://media.giphy.com/media/a5viI92PAF89q/giphy.gif',
+        'https://media.giphy.com/media/WRQBXSCnEFJIuxktnw/giphy.gif',
+        'https://media.giphy.com/media/kPtv3UIPrv36cjxqLs/giphy.gif',
+        'https://media.giphy.com/media/d3mlE7uhX8KFgEmY/giphy.gif',
+        'https://media.giphy.com/media/3ohs7KViF6rA4aan5u/giphy.gif',
+        'https://media.giphy.com/media/ANbD1CCdA3iI8/giphy.gif',
+        'https://media.giphy.com/media/1X7lCRp8iE0yrdZvwd/giphy.gif',
+        'https://media.giphy.com/media/tLql6mMHC6wvK/giphy.gif'
+      ],
+      wrong: [
+        'https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif',
+        'https://media.giphy.com/media/12XMGIWtrHBl5e/giphy.gif',
+        'https://media.giphy.com/media/d2lcHJTG5Tscg/giphy.gif',
+        'https://media.giphy.com/media/hPPx8yk3Bmqys/giphy.gif',
+        'https://media.giphy.com/media/l2JhtKtDWYNKdRpoA/giphy.gif',
+        'https://media.giphy.com/media/3o6wrebnKWmvx4ZBio/giphy.gif',
+        'https://media.giphy.com/media/26BRuo6sLetdllPAQ/giphy.gif',
+        'https://media.giphy.com/media/ISOckXUybVfQ4/giphy.gif',
+        'https://media.giphy.com/media/jOpLbiGmHR9S0/giphy.gif',
+        'https://media.giphy.com/media/8WdsK61D9YOOc/giphy.gif',
+        'https://media.giphy.com/media/QxRc8rXFB7jmHqvcNq/giphy.gif',
+        'https://media.giphy.com/media/vyTnNTrs3wqQ0UIvwE/giphy.gif'
+      ]
+    };
+
+    // Shuffle-bag queues so each GIF is shown once before repeating
+    const gifQueues = { exact: [], partial: [], wrong: [] };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getRandomReactionGif(grade) {
+      const key = REACTION_GIFS[grade] ? grade : 'wrong';
+      if (!gifQueues[key] || gifQueues[key].length === 0) {
+        gifQueues[key] = shuffleArray(REACTION_GIFS[key]);
+      }
+      return gifQueues[key].pop();
+    }
+
+    const PEOPLE_META = [
+      { id: 'craig',  name: 'Craig',  isHost: true,  color: '#3b82f6' },
+      { id: 'vickie', name: 'Vickie', isHost: false, color: '#ec4899', defaultPhoto: 'image_a2e12c.jpg' },
+      { id: 'olivia', name: 'Olivia', isHost: false, color: '#10b981' },
+      { id: 'darcy',  name: 'Darcy',  isHost: false, color: '#f59e0b' },
+      { id: 'rose',   name: 'Rose',   isHost: false, color: '#8b5cf6' },
+      { id: 'steve',  name: 'Steve',  isHost: false, color: '#ef4444' }
+    ];
+    const ALL_PLAYERS = () => PEOPLE_META.filter(p => !p.isHost);
+    const PLAYERS = () => PEOPLE_META.filter(p => !p.isHost && state.activePlayerIds.includes(p.id));
+    const TOPICS = [
+      { id: 'Favourites', icon: '⭐', desc: 'Foods, movies & everyday picks' },
+      { id: 'Memories',   icon: '📸', desc: 'Funny moments & family stories' },
+      { id: 'Quirks',     icon: '🎯', desc: 'Habits, secrets & wild facts' }
+    ];
+
+    function buildDefaultQuestions() {
+      const bank = {};
+      PEOPLE_META.forEach(p => {
+        bank[p.id] = [];
+        let n = 1;
+        TOPICS.forEach(t => {
+          for (let i = 1; i <= 5; i++) {
+            bank[p.id].push({
+              id: `${p.id}_${n++}`,
+              topic: t.id,
+              q: `[Test] What is ${p.name}'s #${i} ${t.id.toLowerCase()} answer?`,
+              a: `${p.name} ${t.id} ${i}`
+            });
+          }
+        });
+      });
+      return bank;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.activePlayerIds)) {
+            parsed.activePlayerIds = ['vickie', 'olivia', 'darcy', 'rose', 'steve'];
+          }
+          if (typeof parsed.gameDurationMinutes !== 'number') parsed.gameDurationMinutes = 30;
+          if (!parsed.stats || typeof parsed.stats !== 'object') parsed.stats = {};
+          return parsed;
+        }
+      } catch (e) {}
+      return {
+        turnIndex: 0,
+        activePlayerIds: ['vickie', 'olivia', 'darcy', 'rose', 'steve'],
+        scores: { vickie: 0, olivia: 0, darcy: 0, rose: 0, steve: 0 },
+        askedIds: [],
+        bonusActive: false,
+        gameDurationMinutes: 30,
+        stats: {},
+        questions: buildDefaultQuestions(),
+        photos: {}
+      };
+    }
+
+    let state = loadState();
+    let currentView = 'setup';
+    let selectedSubjectId = null;
+    let activeQuestion = null;
+    let playerAnswersRevealed = false;
+    let answerRevealed = false;
+    let gradingMap = {};
+    let typedAnswers = {};
+    let lockedAnswers = {};
+    let connectedPlayerIds = new Set();
+    let managePersonId = 'craig';
+    let timerSeconds = 30;
+    let timerInterval = null;
+    let gameTimeRemaining = (state.gameDurationMinutes || 30) * 60;
+    let gameTimerInterval = null;
+    let gameStarted = false;
+
+    // QR & Multi-device Sync state
+    const urlParams = new URLSearchParams(window.location.search);
+    const roomCode = (urlParams.get('room') || localStorage.getItem('xmas_quiz_room') || Math.random().toString(36).substring(2, 6).toUpperCase());
+    if (!urlParams.get('room')) localStorage.setItem('xmas_quiz_room', roomCode);
+    let customBaseUrl = '';
+    let hostPeer = null;
+    let hostConns = [];
+    let hostBC = null;
+    let hostConn = null;
+    let lastResultsPayload = null;
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getPerson(pid) {
+      return PEOPLE_META.find(p => p.id === pid) || PEOPLE_META[0];
+    }
+
+    function getActiveChooser() {
+      const ps = PLAYERS();
+      if (!ps.length) return ALL_PLAYERS()[0];
+      return ps[state.turnIndex % ps.length];
+    }
+
+    function formatTime(secs) {
+      const s = Math.max(0, Math.floor(secs));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function updateGameTimerUI() {
+      const display = document.getElementById('game-timer-display');
+      const status = document.getElementById('game-timer-status');
+      const card = document.getElementById('game-timer-card');
+      if (!display) return;
+      display.textContent = formatTime(gameTimeRemaining);
+      const isUrgent = gameStarted && gameTimeRemaining <= 60 && gameTimeRemaining > 0;
+      if (isUrgent) {
+        display.className = 'font-mono font-extrabold text-5xl text-red-400 tracking-wider animate-pulse transition-all duration-300';
+        if (card) card.className = 'rounded-2xl p-4 bg-[#5e1924]/90 border-2 border-red-400 text-center transition-all duration-300 shadow-lg';
+        if (status) { status.textContent = 'Final Minute!'; status.className = 'text-red-300 font-extrabold'; }
+      } else {
+        display.className = 'font-mono font-extrabold text-3xl text-[#f8f1e1] tracking-wider transition-all duration-300';
+        if (card) card.className = 'rounded-2xl p-4 bg-[#0a2018]/90 border border-[#e5b85c]/35 text-center transition-all duration-300';
+        if (status) {
+          status.textContent = gameTimeRemaining <= 0 ? "Time's Up" : gameStarted ? 'Running' : 'Ready';
+          status.className = gameTimeRemaining <= 0 ? 'text-red-300' : 'text-[#6ee7b7]';
+        }
+      }
+    }
+    function getRemainingForPerson(pid) { return (state.questions[pid] || []).filter(q => !state.askedIds.includes(q.id)).length; }
+    function getRemainingForTopic(pid, tid) { return (state.questions[pid] || []).filter(q => q.topic === tid && !state.askedIds.includes(q.id)); }
+    function totalRemainingQuestions() {
+      return PEOPLE_META
+        .filter(p => p.isHost || state.activePlayerIds.includes(p.id))
+        .reduce((s, p) => s + getRemainingForPerson(p.id), 0);
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function getAvatarHTML(pid) {
+      const p = getPerson(pid);
+      const src = (state.photos && state.photos[pid]) || p.defaultPhoto;
+      if (src) {
+        return `<img src="${src}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.outerHTML='<div class=\\'w-full h-full flex items-center justify-center font-serif-display font-extrabold text-white text-xl\\' style=\\'background:${p.color}\\'>${p.name.slice(0, 2).toUpperCase()}</div>'" />`;
+      }
+      const initials = p.name.slice(0, 2).toUpperCase();
+      return `<div class="w-full h-full flex items-center justify-center font-serif-display font-extrabold text-white text-xl" style="background:${p.color}">${initials}</div>`;
+    }
+
+    // ============================================================
+    // POINT CALCULATION
+    // ============================================================
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\b(the|a|an)\b/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      if (!m) return n;
+      if (!n) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    // Returns { grade: 'exact'|'partial'|'wrong', pct: 0..100 }
+    function scoreAnswerSimilarity(given, expected) {
+      const g = normalizeText(given);
+      const e = normalizeText(expected);
+      if (!g || !e) return { grade: 'wrong', pct: 0 };
+      if (g === e) return { grade: 'exact', pct: 100 };
+
+      // Edit-distance similarity
+      const dist = levenshtein(g, e);
+      const maxLen = Math.max(g.length, e.length);
+      const editSim = maxLen ? 1 - dist / maxLen : 0;
+
+      // Token overlap (handles partial answers like "olivia" or "quirks 3")
+      const gTokens = g.split(' ').filter(Boolean);
+      const eTokens = e.split(' ').filter(Boolean);
+      let matched = 0;
+      gTokens.forEach(tok => {
+        if (eTokens.some(et => et === tok || (tok.length >= 3 && (et.includes(tok) || tok.includes(et))))) {
+          matched++;
+        }
+      });
+      const tokenSim = eTokens.length ? matched / eTokens.length : 0;
+
+      const best = Math.max(editSim, tokenSim);
+      const pct = Math.round(best * 100);
+      if (best >= 0.8) return { grade: 'exact', pct };
+      if (best >= 0.35 || matched > 0) return { grade: 'partial', pct: Math.max(pct, Math.round(tokenSim * 100)) };
+      return { grade: 'wrong', pct };
+    }
+
+    // Weight: exact = 1.0, partial = 0.5, wrong = 0
+    function getGradeWeight(grade) {
+      if (grade === 'exact' || grade === true) return 1;
+      if (grade === 'partial') return 0.5;
+      return 0;
+    }
+
+    function computeRoundPoints(chooserId, subjectId) {
+      const pot = state.bonusActive ? 200 : 100;
+      const eligible = PLAYERS().filter(p => p.id !== subjectId);
+      const pts = {};
+      eligible.forEach(p => pts[p.id] = 0);
+
+      const chooserWeight = getGradeWeight(gradingMap[chooserId]);
+      const othersWeighted = eligible
+        .filter(p => p.id !== chooserId)
+        .map(p => ({ id: p.id, w: getGradeWeight(gradingMap[p.id]) }))
+        .filter(x => x.w > 0);
+
+      const totalOtherWeight = othersWeighted.reduce((s, x) => s + x.w, 0);
+      if (chooserWeight === 0 && totalOtherWeight === 0) return { pts, pot, soloMaster: false };
+
+      if (chooserWeight > 0 && totalOtherWeight === 0) {
+        pts[chooserId] = Math.round(pot * chooserWeight);
+        return { pts, pot, soloMaster: chooserWeight === 1 };
+      }
+
+      if (chooserWeight > 0) {
+        const chooserShare = Math.round(pot * 0.6 * chooserWeight);
+        const rem = pot - chooserShare;
+        pts[chooserId] = chooserShare;
+        othersWeighted.forEach(x => {
+          pts[x.id] = Math.round(rem * (x.w / totalOtherWeight));
+        });
+      } else {
+        othersWeighted.forEach(x => {
+          pts[x.id] = Math.round(pot * (x.w / totalOtherWeight));
+        });
+      }
+      return { pts, pot, soloMaster: false };
+    }
+
+    function updateHeaderPlayerCount() {
+      const n = PLAYERS().length;
+      const el = document.getElementById('header-player-count');
+      if (el) el.textContent = `${n} player${n === 1 ? '' : 's'} playing`;
+      const pc = document.getElementById('header-phone-count');
+      const signedCount = PLAYERS().filter(p => connectedPlayerIds.has(p.id)).length;
+      if (pc) pc.textContent = signedCount;
+      const sp = document.getElementById('setup-phone-status');
+      if (sp) sp.textContent = `${signedCount} of ${n} ticked players signed in`;
+    }
+
+    function getJoinUrl() {
+      const base = (customBaseUrl || (window.location.origin + window.location.pathname)).replace(/\/$/, '');
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}role=player&room=${roomCode}`;
+    }
+
+    function renderQrCodes() {
+      const url = getJoinUrl();
+      const mini = document.getElementById('setup-qr-mini');
+      const modal = document.getElementById('qr-modal-code');
+      const rc = document.getElementById('setup-room-code');
+      const mrc = document.getElementById('qr-modal-room');
+      const inp = document.getElementById('qr-base-url-input');
+      if (rc) rc.textContent = roomCode;
+      if (mrc) mrc.textContent = roomCode;
+      if (inp && document.activeElement !== inp) inp.value = url;
+
+      if (typeof QRCode !== 'undefined') {
+        if (mini) {
+          mini.innerHTML = '';
+          new QRCode(mini, { text: url, width: 108, height: 108, colorDark: '#0a2018', colorLight: '#ffffff' });
+        }
+        if (modal) {
+          modal.innerHTML = '';
+          new QRCode(modal, { text: url, width: 240, height: 240, colorDark: '#0a2018', colorLight: '#ffffff' });
+        }
+      }
+    }
+
+    function openQrModal() {
+      renderQrCodes();
+      document.getElementById('qr-modal').classList.remove('hidden');
+    }
+    function closeQrModal() {
+      document.getElementById('qr-modal').classList.add('hidden');
+    }
+    function updateQrBaseUrl(val) {
+      const clean = String(val || '').split('?')[0].trim();
+      customBaseUrl = clean;
+      renderQrCodes();
+    }
+    function copyJoinLink() {
+      const url = getJoinUrl();
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      const fb = document.getElementById('qr-copy-feedback');
+      if (fb) {
+        fb.textContent = 'Join link copied!';
+        setTimeout(() => { fb.textContent = ''; }, 2500);
+      }
+    }
+    function openPlayerTab() {
+      window.open(getJoinUrl(), '_blank');
+    }
+
+    function buildHostSnapshot() {
+      const chooser = getActiveChooser();
+      const subject = selectedSubjectId ? getPerson(selectedSubjectId) : null;
+      const availablePeople = PEOPLE_META.filter(p => p.isHost || state.activePlayerIds.includes(p.id));
+      return {
+        phase: currentView,
+        chooserId: chooser ? chooser.id : null,
+        chooserName: chooser ? chooser.name : '',
+        subjectId: subject ? subject.id : null,
+        subjectName: subject ? subject.name : '',
+        activePlayerIds: [...state.activePlayerIds],
+        connectedIds: Array.from(connectedPlayerIds),
+        scores: { ...state.scores },
+        bonusActive: state.bonusActive,
+        timerSeconds,
+        questionText: activeQuestion ? activeQuestion.q : '',
+        officialAnswer: answerRevealed && activeQuestion ? activeQuestion.a : '',
+        lastResults: lastResultsPayload,
+        peopleOptions: availablePeople.map(p => ({
+          id: p.id,
+          name: p.name,
+          left: getRemainingForPerson(p.id),
+          isSelf: chooser ? p.id === chooser.id : false
+        })),
+        topicOptions: subject ? TOPICS.map(t => ({
+          id: t.id,
+          icon: t.icon,
+          left: getRemainingForTopic(subject.id, t.id).length
+        })) : []
+      };
+    }
+
+    function broadcastState() {
+      if (urlParams.get('role') === 'player') return;
+      const snap = buildHostSnapshot();
+      const msg = { type: 'STATE', payload: snap };
+      if (hostBC) hostBC.postMessage(msg);
+      hostConns.forEach(c => {
+        if (c && c.open) {
+          try { c.send(msg); } catch (e) {}
+        }
+      });
+    }
+
+    function handleHostIncoming(data) {
+      if (!data || !data.type) return;
+      if (data.type === 'REQUEST_STATE') {
+        broadcastState();
+      } else if (data.type === 'JOIN' && data.playerId) {
+        connectedPlayerIds.add(data.playerId);
+        updateHeaderPlayerCount();
+        if (currentView === 'setup') renderSetup();
+        else renderLeaderboard();
+        broadcastState();
+      } else if (data.type === 'SELECT_SUBJECT' && data.subjectId) {
+        if (currentView === 'select-person') pickPerson(data.subjectId);
+      } else if (data.type === 'SELECT_TOPIC' && data.topicId) {
+        if (currentView === 'select-topic') pickTopic(data.topicId);
+      } else if (data.type === 'SUBMIT_ANSWER' && data.playerId) {
+        typedAnswers[data.playerId] = data.text || '';
+        lockedAnswers[data.playerId] = true;
+        if (activeQuestion) {
+          gradingMap[data.playerId] = scoreAnswerSimilarity(data.text || '', activeQuestion.a).grade;
+        }
+        if (currentView === 'question') {
+          renderGradingGrid(getActiveChooser().id, selectedSubjectId);
+        }
+        broadcastState();
+      }
+    }
+
+    function initHostSync() {
+      hostBC = ('BroadcastChannel' in window) ? new BroadcastChannel('xmas_quiz_' + roomCode) : null;
+      if (hostBC) hostBC.onmessage = e => handleHostIncoming(e.data);
+      if (typeof Peer !== 'undefined') {
+        try {
+          hostPeer = new Peer('xmas-quiz-' + roomCode.toLowerCase());
+          hostPeer.on('connection', conn => {
+            hostConns.push(conn);
+            conn.on('open', () => {
+              conn.send({ type: 'STATE', payload: buildHostSnapshot() });
+            });
+            conn.on('data', d => handleHostIncoming(d));
+            conn.on('close', () => {
+              hostConns = hostConns.filter(c => c !== conn);
+            });
+          });
+        } catch (e) {}
+      }
+    }
+
+    function setGameDuration(mins) {
+      const n = Math.max(1, Math.min(240, parseInt(mins, 10) || 30));
+      state.gameDurationMinutes = n;
+      if (!gameStarted) gameTimeRemaining = n * 60;
+      saveState();
+      const lbl = document.getElementById('setup-duration-label');
+      if (lbl) lbl.textContent = `${n} min`;
+      document.querySelectorAll('.dur-btn').forEach(btn => {
+        const isSel = parseInt(btn.getAttribute('data-dur'), 10) === n;
+        btn.className = `dur-btn ${isSel ? 'btn-gold' : 'btn-subtle'} px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer`;
+      });
+      updateGameTimerUI();
+    }
+
+    function startGameTimer() {
+      clearInterval(gameTimerInterval);
+      gameStarted = true;
+      updateGameTimerUI();
+      gameTimerInterval = setInterval(() => {
+        if (gameTimeRemaining > 0) {
+          gameTimeRemaining--;
+          updateGameTimerUI();
+          if (gameTimeRemaining === 0) {
+            triggerGameOver();
+          }
+        }
+      }, 1000);
+    }
+
+    function triggerGameOver() {
+      clearInterval(gameTimerInterval);
+      clearInterval(timerInterval);
+      gameTimerInterval = null;
+      updateGameTimerUI();
+      setView('gameover');
+    }
+
+    function setView(v) {
+      currentView = v;
+      ['setup', 'select-person', 'select-topic', 'question', 'results', 'podium', 'gameover'].forEach(id => {
+        const el = document.getElementById('view-' + id);
+        if (el) el.classList.toggle('hidden', id !== v);
+      });
+      updateHeaderPlayerCount();
+      updateGameTimerUI();
+      renderLeaderboard();
+      broadcastState();
+    }
+
+    function renderCurrentView() {
+      if (currentView === 'setup') renderSetup();
+      else if (currentView === 'select-person') renderSelectPerson();
+      else if (currentView === 'select-topic') renderSelectTopic();
+      else if (currentView === 'question') renderGradingGrid(getActiveChooser().id, selectedSubjectId);
+      renderLeaderboard();
+    }
+
+    function renderSetup() {
+      const hostCard = document.getElementById('setup-host-card');
+      if (hostCard) {
+        const hasHostPhoto = Boolean(state.photos && state.photos.craig);
+        hostCard.innerHTML = `
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-[#f7d98e] shrink-0">${getAvatarHTML('craig')}</div>
+            <div class="min-w-0">
+              <div class="font-serif-display text-lg font-bold text-[#f7d98e] truncate">Craig <span class="text-xs font-sans font-semibold text-[#f8f1e1]/70">(Quiz Host)</span></div>
+              <div class="text-[11px] text-[#f8f1e1]/65">Runs the quiz • not ticked as a player</div>
+            </div>
+          </div>
+          <button type="button" onclick="quiz.openManageModal('craig')" class="btn-subtle px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer shrink-0">
+            ${hasHostPhoto ? 'Change Host Photo' : 'Upload Host Photo'}
+          </button>`;
+      }
+
+      const grid = document.getElementById('setup-player-grid');
+      const count = state.activePlayerIds.length;
+      grid.innerHTML = ALL_PLAYERS().map(p => {
+        const checked = state.activePlayerIds.includes(p.id);
+        const signedIn = connectedPlayerIds.has(p.id);
+        return `
+          <label class="rounded-2xl p-4 flex items-center gap-3.5 border-2 cursor-pointer transition-all select-none
+            ${checked ? (signedIn ? 'bg-[#123c2b] border-[#6ee7b7]' : 'bg-[#123326] border-[#e5b85c]/55') : 'bg-[#0a2018]/75 border-[#e5b85c]/20 opacity-65 hover:opacity-100'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="quiz.togglePlayerActive('${p.id}')"
+              class="w-5 h-5 accent-[#e5b85c] cursor-pointer shrink-0" />
+            <div class="w-12 h-12 rounded-full overflow-hidden border-2 ${signedIn ? 'border-[#6ee7b7]' : 'border-[#e5b85c]'} shrink-0">${getAvatarHTML(p.id)}</div>
+            <div class="min-w-0">
+              <div class="font-serif-display text-lg font-bold text-[#f8f1e1] truncate">${p.name}</div>
+              <div class="text-[11px] font-bold ${!checked ? 'text-[#f8f1e1]/50' : signedIn ? 'text-[#6ee7b7]' : 'text-[#f7d98e]'}">
+                ${!checked ? 'Sitting out today' : signedIn ? '📱 Signed in & ready' : '⏳ Waiting for phone...'}
+              </div>
+              <button type="button" onclick="event.preventDefault(); event.stopPropagation(); quiz.openManageModal('${p.id}');"
+                class="text-[10px] font-bold text-[#f7d98e] hover:text-[#f8f1e1] underline mt-0.5 cursor-pointer">
+                ${(state.photos && state.photos[p.id]) ? 'Change photo' : 'Upload photo'}
+              </button>
+            </div>
+          </label>`;
+      }).join('');
+      renderQrCodes();
+      const msg = document.getElementById('setup-validation-msg');
+      const btn = document.getElementById('btn-start-quiz');
+      if (count < 2) {
+        msg.textContent = 'Tick at least 2 players to start the quiz.';
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        msg.textContent = `${count} of 5 players selected • Craig hosts`;
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+      setView('setup');
+    }
+
+    function togglePlayerActive(pid) {
+      if (state.activePlayerIds.includes(pid)) {
+        state.activePlayerIds = state.activePlayerIds.filter(id => id !== pid);
+      } else {
+        state.activePlayerIds.push(pid);
+      }
+      saveState();
+      renderSetup();
+    }
+
+    function startGame() {
+      if (state.activePlayerIds.length < 2) return;
+      state.turnIndex = state.turnIndex % state.activePlayerIds.length;
+      if (!gameStarted) {
+        gameTimeRemaining = (state.gameDurationMinutes || 30) * 60;
+      }
+      saveState();
+      startGameTimer();
+      renderSelectPerson();
+    }
+
+    function backToSetup() {
+      clearInterval(timerInterval);
+      renderSetup();
+    }
+
+    function renderLeaderboard() {
+      const list = document.getElementById('leaderboard-list');
+      if (!list) return;
+      const sorted = [...PLAYERS()].sort((a, b) => (state.scores[b.id] || 0) - (state.scores[a.id] || 0));
+      list.innerHTML = sorted.map((p, idx) => `
+          <div class="rounded-2xl p-3 flex items-center justify-between gap-3 ${idx === 0 ? 'bg-[#5e1924]/70 border border-[#f7d98e]' : 'bg-[#0a2018]/75 border border-[#e5b85c]/20'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 text-center font-extrabold text-sm ${idx === 0 ? 'text-[#f7d98e]' : 'text-[#f8f1e1]/55'}">#${idx + 1}</span>
+              <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-[#e5b85c]/60 shrink-0">${getAvatarHTML(p.id)}</div>
+              <div class="min-w-0">
+                <div class="font-bold text-sm truncate">${p.name}</div>
+                <div class="text-[10px] text-[#f8f1e1]/55">${getRemainingForPerson(p.id)} Qs left</div>
+              </div>
+            </div>
+            <div class="font-extrabold text-lg text-[#f7d98e]">${state.scores[p.id] || 0}</div>
+          </div>`).join('');
+      document.getElementById('sidebar-q-left').textContent = `${totalRemainingQuestions()} left`;
+      document.getElementById('host-q-left').textContent = getRemainingForPerson('craig');
+      document.getElementById('host-badge-avatar').innerHTML = getAvatarHTML('craig');
+    }
+
+    function renderSelectPerson() {
+      if (totalRemainingQuestions() === 0) return renderPodium();
+      const chooser = getActiveChooser();
+      document.getElementById('turn-avatar').innerHTML = getAvatarHTML(chooser.id);
+      document.getElementById('turn-headline').textContent = `It's ${chooser.name}'s turn to choose!`;
+      document.getElementById('turn-subtext').textContent = `Ask ${chooser.name} to pick a family member below (everyone else answers for bonus points!).`;
+      document.getElementById('select-bonus-banner').classList.toggle('hidden', !state.bonusActive);
+
+      const availablePeople = PEOPLE_META.filter(p => p.isHost || state.activePlayerIds.includes(p.id));
+      document.getElementById('person-grid').innerHTML = availablePeople.map(p => {
+        const left = getRemainingForPerson(p.id);
+        const isSelf = p.id === chooser.id;
+        const disabled = isSelf || left === 0;
+        return `
+          <button type="button" ${disabled ? 'disabled' : `onclick="quiz.pickPerson('${p.id}')"`}
+            class="rounded-3xl p-4 flex flex-col items-center text-center gap-2 border transition-all
+            ${disabled ? 'bg-black/25 border-white/10 opacity-40 cursor-not-allowed' : 'bg-[#0a2018]/80 border-[#e5b85c]/30 hover:border-[#f7d98e] hover:-translate-y-0.5 cursor-pointer'}">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 ${p.isHost ? 'border-[#f7d98e]' : 'border-white/25'}">${getAvatarHTML(p.id)}</div>
+            <div>
+              <div class="font-serif-display text-lg font-bold text-[#f8f1e1]">${p.name}</div>
+              <div class="text-[11px] font-bold mt-0.5 ${disabled ? 'text-[#f8f1e1]/50' : 'text-[#f7d98e]'}">
+                ${isSelf ? 'Yourself' : left === 0 ? 'All asked' : `${left} Qs left`}
+              </div>
+            </div>
+          </button>`;
+      }).join('');
+
+      setView('select-person');
+    }
+
+    function pickPerson(subjectId) {
+      selectedSubjectId = subjectId;
+      renderSelectTopic();
+    }
+
+    function backToPeople() {
+      selectedSubjectId = null;
+      renderSelectPerson();
+    }
+
+    function renderSelectTopic() {
+      const chooser = getActiveChooser();
+      const subject = getPerson(selectedSubjectId);
+      document.getElementById('topic-chooser-label').textContent = `${chooser.name} is choosing a topic...`;
+      document.getElementById('topic-subject-avatar').innerHTML = getAvatarHTML(subject.id);
+      document.getElementById('topic-subject-name').textContent = `${chooser.name} picked ${subject.name}!`;
+      document.getElementById('topic-subject-role').textContent = subject.isHost
+        ? `Host round — all ${PLAYERS().length} playing family members will answer!`
+        : `${subject.name} sits this round out while everyone else answers.`;
+
+      document.getElementById('topic-grid').innerHTML = TOPICS.map(t => {
+        const left = getRemainingForTopic(subject.id, t.id).length;
+        const disabled = left === 0;
+        return `
+          <button type="button" ${disabled ? 'disabled' : `onclick="quiz.pickTopic('${t.id}')"`}
+            class="rounded-3xl p-6 flex flex-col items-center text-center gap-3 border transition-all
+            ${disabled ? 'bg-black/25 border-white/10 opacity-45 cursor-not-allowed' : 'burgundy-card hover:border-[#f7d98e] hover:-translate-y-1 cursor-pointer'}">
+            <div class="text-4xl">${t.icon}</div>
+            <div>
+              <h3 class="font-serif-display text-xl font-bold text-[#f7d98e]">${t.id}</h3>
+              <p class="text-xs text-[#f8f1e1]/75 mt-1">${t.desc}</p>
+            </div>
+            <span class="mt-1 px-3 py-1 rounded-full text-xs font-extrabold ${left === 0 ? 'bg-red-900/40 text-red-200' : 'bg-[#0a2018] text-[#f7d98e] border border-[#e5b85c]/40'}">
+              ${left === 0 ? 'Empty' : `${left} left`}
+            </span>
+          </button>`;
+      }).join('');
+
+      setView('select-topic');
+    }
+
+    function pickTopic(topicId) {
+      const pool = getRemainingForTopic(selectedSubjectId, topicId);
+      if (!pool.length) return;
+      activeQuestion = pool[Math.floor(Math.random() * pool.length)];
+      playerAnswersRevealed = false;
+      answerRevealed = false;
+      lastResultsPayload = null;
+      gradingMap = {};
+      typedAnswers = {};
+      lockedAnswers = {};
+      PLAYERS().forEach(p => {
+        gradingMap[p.id] = 'wrong';
+        typedAnswers[p.id] = '';
+        lockedAnswers[p.id] = false;
+      });
+
+      const chooser = getActiveChooser();
+      const subject = getPerson(selectedSubjectId);
+      document.getElementById('q-chooser-avatar').innerHTML = getAvatarHTML(chooser.id);
+      document.getElementById('q-chooser-name').textContent = `${chooser.name}'s Turn`;
+      document.getElementById('q-subject-avatar').innerHTML = getAvatarHTML(subject.id);
+      document.getElementById('q-subject-name').textContent = subject.name;
+      document.getElementById('q-topic-badge').textContent = `${subject.name} • ${topicId}`;
+      document.getElementById('q-pot-badge').textContent = `Pot: ${state.bonusActive ? 200 : 100} pts`;
+      document.getElementById('q-context-label').textContent = `${chooser.name} chose a question about ${subject.name}`;
+      document.getElementById('q-text').textContent = activeQuestion.q;
+      document.getElementById('q-answer-text').textContent = activeQuestion.a;
+      document.getElementById('q-sitout-note').textContent = subject.isHost
+        ? `All ${PLAYERS().length} players can answer!`
+        : `${subject.name} sits this round out — everyone else answers!`;
+      document.getElementById('btn-reveal-player-answers').classList.remove('hidden');
+      document.getElementById('btn-reveal-answer').classList.remove('hidden');
+      document.getElementById('q-answer-box').classList.add('hidden');
+
+      clearInterval(timerInterval);
+      timerSeconds = 30;
+      document.getElementById('q-timer-badge').textContent = `${timerSeconds}s`;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0 && !answerRevealed) {
+          timerSeconds--;
+          document.getElementById('q-timer-badge').textContent = `${timerSeconds}s`;
+          if (timerSeconds % 5 === 0 || timerSeconds <= 5) broadcastState();
+        }
+      }, 1000);
+
+      setView('question');
+      renderGradingGrid(chooser.id, subject.id);
+    }
+
+    function cancelQuestionToTopic() {
+      clearInterval(timerInterval);
+      activeQuestion = null;
+      renderSelectTopic();
+    }
+
+    function toggleBonusRound() {
+      state.bonusActive = !state.bonusActive;
+      saveState();
+      document.getElementById('q-pot-badge').textContent = `Pot: ${state.bonusActive ? 200 : 100} pts`;
+      renderGradingGrid(getActiveChooser().id, selectedSubjectId);
+    }
+
+    function renderGradingGrid(chooserId, subjectId) {
+      const eligible = PLAYERS().filter(p => p.id !== subjectId);
+      const answeredCount = eligible.filter(p => lockedAnswers[p.id] || (typedAnswers[p.id] || '').trim()).length;
+      const fullCount = eligible.filter(p => getGradeWeight(gradingMap[p.id]) === 1).length;
+      const partCount = eligible.filter(p => getGradeWeight(gradingMap[p.id]) === 0.5).length;
+      document.getElementById('q-sub-count').textContent = answerRevealed
+        ? `${fullCount} full • ${partCount} partial`
+        : `${answeredCount} / ${eligible.length} answered`;
+      const calc = computeRoundPoints(chooserId, subjectId);
+
+      document.getElementById('grading-grid').innerHTML = eligible.map(p => {
+        const isChooser = p.id === chooserId;
+        const g = gradingMap[p.id] === true ? 'exact' : (gradingMap[p.id] || 'wrong');
+        const hasLocked = Boolean(lockedAnswers[p.id]);
+        const isSignedIn = connectedPlayerIds.has(p.id);
+        const currentAns = escapeAttr(typedAnswers[p.id] || '');
+        const sim = (answerRevealed && activeQuestion && (typedAnswers[p.id] || '').trim())
+          ? scoreAnswerSimilarity(typedAnswers[p.id], activeQuestion.a)
+          : null;
+
+        const cardStyle = answerRevealed
+          ? (g === 'exact' ? 'bg-[#123c2b] border-[#6ee7b7]' : g === 'partial' ? 'bg-[#3d3012] border-[#f7d98e]' : 'bg-[#0a2018]/85 border-[#e5b85c]/20')
+          : (hasLocked ? 'bg-[#123c2b]/70 border-[#6ee7b7]/60' : 'bg-[#0a2018]/85 border-[#e5b85c]/20');
+
+        const btnStyle = g === 'exact'
+          ? 'bg-[#6ee7b7] text-[#0a2018]'
+          : g === 'partial'
+          ? 'bg-[#f7d98e] text-[#14261e]'
+          : 'bg-[#5e1924] text-[#f8f1e1] border border-[#e5b85c]/30 hover:bg-[#7c2332]';
+
+        const btnLabel = g === 'exact' ? '✓ Full' : g === 'partial' ? '~ Partial' : '✗ Wrong';
+
+        const statusBadge = hasLocked
+          ? '<span class="text-[10px] font-extrabold text-[#6ee7b7]">🔒 Answer locked in</span>'
+          : (isSignedIn ? '<span class="text-[10px] font-bold text-[#f7d98e]/80">⏳ Typing on phone...</span>' : '<span class="text-[10px] font-bold text-[#f8f1e1]/45">Not signed in</span>');
+
+        return `
+          <div class="rounded-2xl p-4 flex flex-col gap-3 border-2 transition-all ${cardStyle}">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-full overflow-hidden border-2 ${isChooser ? 'border-[#f7d98e]' : 'border-white/25'} shrink-0">${getAvatarHTML(p.id)}</div>
+                <div class="min-w-0">
+                  <div class="font-bold text-base truncate flex items-center gap-1.5">
+                    ${p.name}
+                    ${isChooser ? '<span class="text-[10px] uppercase px-2 py-0.5 rounded-full bg-[#e5b85c] text-[#14261e] font-extrabold">Chooser</span>' : ''}
+                  </div>
+                  <div class="text-xs font-extrabold mt-0.5">
+                    ${answerRevealed
+                      ? `<span class="${calc.pts[p.id] > 0 ? 'text-[#6ee7b7]' : 'text-[#f8f1e1]/50'}">Preview: +${calc.pts[p.id] || 0} pts ${isChooser && calc.soloMaster ? '👑 Solo!' : ''}</span>${sim ? `<span class="ml-1 text-[10px] text-[#f7d98e]/85">(${sim.pct}% match)</span>` : ''}`
+                      : statusBadge}
+                  </div>
+                </div>
+              </div>
+              <button type="button" onclick="quiz.toggleCorrect('${p.id}')"
+                class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer transition-all ${btnStyle}">
+                ${btnLabel}
+              </button>
+            </div>
+            ${playerAnswersRevealed || answerRevealed || !hasLocked
+              ? `<input type="text" value="${currentAns}"
+                  oninput="quiz.updateTypedAnswer('${p.id}', this.value)"
+                  placeholder="${playerAnswersRevealed ? 'No answer submitted' : `Type ${p.name}'s answer...`}"
+                  class="w-full px-3 py-2 rounded-xl bg-[#06140f]/80 border border-[#e5b85c]/30 text-sm text-[#f8f1e1] placeholder-[#f8f1e1]/40 focus:outline-none focus:border-[#f7d98e]" />`
+              : `<div class="w-full px-3 py-2 rounded-xl bg-[#06140f]/60 border border-[#6ee7b7]/30 text-xs font-bold text-[#6ee7b7] text-center">🔒 Hidden until Host clicks "Reveal Answers from Players"</div>`
+            }
+          </div>`;
+      }).join('');
+    }
+    function revealPlayerAnswers() {
+      playerAnswersRevealed = true;
+      document.getElementById('btn-reveal-player-answers').classList.add('hidden');
+      renderGradingGrid(getActiveChooser().id, selectedSubjectId);
+    }
+
+    function revealAnswer() {
+      playerAnswersRevealed = true;
+      answerRevealed = true;
+      clearInterval(timerInterval);
+      if (activeQuestion) {
+        PLAYERS().filter(p => p.id !== selectedSubjectId).forEach(p => {
+          if ((typedAnswers[p.id] || '').trim()) {
+            gradingMap[p.id] = scoreAnswerSimilarity(typedAnswers[p.id], activeQuestion.a).grade;
+          }
+        });
+      }
+      document.getElementById('btn-reveal-player-answers').classList.add('hidden');
+      document.getElementById('btn-reveal-answer').classList.add('hidden');
+      document.getElementById('q-answer-box').classList.remove('hidden');
+      renderGradingGrid(getActiveChooser().id, selectedSubjectId);
+      broadcastState();
+    }
+
+    function updateTypedAnswer(pid, val) {
+      typedAnswers[pid] = val;
+      if (activeQuestion) {
+        gradingMap[pid] = scoreAnswerSimilarity(val, activeQuestion.a).grade;
+      }
+      // Refresh preview badges & button state without losing input focus
+      const eligible = PLAYERS().filter(p => p.id !== selectedSubjectId);
+      const fullCount = eligible.filter(p => getGradeWeight(gradingMap[p.id]) === 1).length;
+      const partCount = eligible.filter(p => getGradeWeight(gradingMap[p.id]) === 0.5).length;
+      const subEl = document.getElementById('q-sub-count');
+      if (subEl) subEl.textContent = `${fullCount} full • ${partCount} partial`;
+    }
+
+    function toggleCorrect(pid) {
+      const cur = gradingMap[pid] === true ? 'exact' : (gradingMap[pid] || 'wrong');
+      gradingMap[pid] = cur === 'wrong' ? 'exact' : cur === 'exact' ? 'partial' : 'wrong';
+      renderGradingGrid(getActiveChooser().id, selectedSubjectId);
+    }
+
+    function awardPointsAndShowResults() {
+      if (!activeQuestion) return;
+      // Auto-grade any typed answers right before awarding points
+      PLAYERS().filter(p => p.id !== selectedSubjectId).forEach(p => {
+        if ((typedAnswers[p.id] || '').trim() && gradingMap[p.id] === 'wrong') {
+          gradingMap[p.id] = scoreAnswerSimilarity(typedAnswers[p.id], activeQuestion.a).grade;
+        }
+      });
+
+      const chooser = getActiveChooser();
+      const calc = computeRoundPoints(chooser.id, selectedSubjectId);
+      if (!state.askedIds.includes(activeQuestion.id)) state.askedIds.push(activeQuestion.id);
+
+      Object.entries(calc.pts).forEach(([pid, pts]) => {
+        state.scores[pid] = (state.scores[pid] || 0) + pts;
+      });
+
+      // Record per-player subject insights (who they got right / struggled with)
+      if (!state.stats) state.stats = {};
+      Object.keys(calc.pts).forEach(pid => {
+        if (!state.stats[pid]) state.stats[pid] = {};
+        if (!state.stats[pid][selectedSubjectId]) {
+          state.stats[pid][selectedSubjectId] = { correct: 0, partial: 0, wrong: 0, total: 0 };
+        }
+        const st = state.stats[pid][selectedSubjectId];
+        const g = gradingMap[pid] === true ? 'exact' : (gradingMap[pid] || 'wrong');
+        st.total++;
+        if (g === 'exact') st.correct++;
+        else if (g === 'partial') st.partial++;
+        else st.wrong++;
+      });
+
+      state.bonusActive = false;
+      saveState();
+
+      lastResultsPayload = {};
+      Object.entries(calc.pts).forEach(([pid, pts]) => {
+        const g = gradingMap[pid] === true ? 'exact' : (gradingMap[pid] || 'wrong');
+        lastResultsPayload[pid] = {
+          pts,
+          status: g === 'exact' ? 'Correct' : g === 'partial' ? 'Almost' : 'Wrong'
+        };
+      });
+
+      document.getElementById('results-summary').textContent = `Answer: "${activeQuestion.a}" • Pot: ${calc.pot} pts`;
+      document.getElementById('results-list').innerHTML = Object.entries(calc.pts).map(([pid, pts]) => {
+        const p = getPerson(pid);
+        const g = gradingMap[pid] === true ? 'exact' : (gradingMap[pid] || 'wrong');
+        const given = (typedAnswers[pid] || '').trim();
+        const sim = given ? scoreAnswerSimilarity(given, activeQuestion.a) : null;
+
+        const rowStyle = g === 'exact'
+          ? 'bg-[#123c2b]/80 border-[#6ee7b7]/50'
+          : g === 'partial'
+          ? 'bg-[#3d3012]/80 border-[#f7d98e]/50'
+          : 'bg-[#0a2018]/80 border-[#e5b85c]/25';
+
+        const badgeStyle = g === 'exact'
+          ? 'bg-[#6ee7b7] text-[#0a2018]'
+          : g === 'partial'
+          ? 'bg-[#f7d98e] text-[#14261e]'
+          : 'bg-[#5e1924] text-[#f8f1e1]';
+
+        const badgeText = g === 'exact' ? '✓ Correct' : g === 'partial' ? `~ Partial (${sim ? sim.pct : 50}%)` : '✗ Wrong';
+        const gifUrl = getRandomReactionGif(g);
+        const fallbackEmoji = g === 'exact' ? '🎉' : g === 'partial' ? '🤔' : '🤦';
+        const gifFrameColor = g === 'exact' ? 'border-[#6ee7b7]/70' : g === 'partial' ? 'border-[#f7d98e]/70' : 'border-red-400/50';
+
+        return `
+          <div class="rounded-2xl p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${rowStyle}">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="w-11 h-11 rounded-full overflow-hidden border-2 ${g === 'exact' ? 'border-[#6ee7b7]' : 'border-[#e5b85c]'} shrink-0">${getAvatarHTML(pid)}</div>
+              <div class="min-w-0">
+                <div class="font-bold text-base flex items-center gap-2 flex-wrap">
+                  <span>${p.name}</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${badgeStyle}">
+                    ${badgeText}
+                  </span>
+                </div>
+                <div class="text-xs text-[#f8f1e1]/80 mt-0.5 truncate">
+                  Answered: <span class="font-semibold text-[#f7d98e]">${given ? escapeAttr(given) : 'No answer typed'}</span>
+                </div>
+                <div class="text-[11px] text-[#f8f1e1]/55">Total: ${state.scores[pid]} pts</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+              <div class="w-28 h-20 rounded-xl overflow-hidden border-2 ${gifFrameColor} bg-[#06140f] shadow-lg flex items-center justify-center shrink-0">
+                <img src="${gifUrl}" alt="${g} reaction" class="w-full h-full object-cover"
+                  onerror="this.parentElement.innerHTML='<span class=\\'text-3xl\\'>${fallbackEmoji}</span>'" />
+              </div>
+              <div class="text-xl font-extrabold w-20 text-right ${pts > 0 ? 'text-[#6ee7b7]' : 'text-[#f8f1e1]/40'}">+${pts} pts</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      setView('results');
+    }
+
+    function nextTurn() {
+      activeQuestion = null;
+      selectedSubjectId = null;
+      state.turnIndex = (state.turnIndex + 1) % PLAYERS().length;
+      if (Math.random() < 0.2 && totalRemainingQuestions() > 2) state.bonusActive = true;
+      saveState();
+      renderSelectPerson();
+    }
+
+    function renderPodium() {
+      clearInterval(gameTimerInterval);
+      clearInterval(timerInterval);
+      const sorted = [...PLAYERS()].sort((a, b) => (state.scores[b.id] || 0) - (state.scores[a.id] || 0));
+      document.getElementById('podium-list').innerHTML = sorted.map((p, i) => `
+        <div class="rounded-2xl p-4 flex items-center justify-between ${i === 0 ? 'burgundy-card border-2 border-[#f7d98e]' : 'bg-[#0a2018]/80 border border-[#e5b85c]/25'}">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1)}</span>
+            <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-[#e5b85c]">${getAvatarHTML(p.id)}</div>
+            <span class="font-serif-display text-xl font-bold">${p.name}</span>
+          </div>
+          <span class="text-2xl font-extrabold text-[#f7d98e]">${state.scores[p.id] || 0}</span>
+        </div>`).join('');
+
+      // Family Insights & Metrics per player
+      const insightsEl = document.getElementById('podium-insights');
+      if (insightsEl) {
+        insightsEl.innerHTML = sorted.map(p => {
+          const pStats = (state.stats && state.stats[p.id]) || {};
+          const entries = Object.entries(pStats).filter(([, s]) => s.total > 0);
+          let bestText = 'No answers yet';
+          let worstText = 'No answers yet';
+          if (entries.length) {
+            const byBest = [...entries].sort((a, b) => {
+              const rateA = (a[1].correct + a[1].partial * 0.5) / a[1].total;
+              const rateB = (b[1].correct + b[1].partial * 0.5) / b[1].total;
+              return rateB - rateA || b[1].correct - a[1].correct;
+            });
+            const byWorst = [...entries].sort((a, b) => {
+              const rateA = (a[1].correct + a[1].partial * 0.5) / a[1].total;
+              const rateB = (b[1].correct + b[1].partial * 0.5) / b[1].total;
+              return rateA - rateB || b[1].wrong - a[1].wrong;
+            });
+            const bestP = getPerson(byBest[0][0]);
+            const bestS = byBest[0][1];
+            const bestPct = Math.round(((bestS.correct + bestS.partial * 0.5) / bestS.total) * 100);
+            bestText = `${bestP ? bestP.name : byBest[0][0]} (${bestS.correct}/${bestS.total} right • ${bestPct}%)`;
+
+            const worstP = getPerson(byWorst[0][0]);
+            const worstS = byWorst[0][1];
+            const worstPct = Math.round(((worstS.correct + worstS.partial * 0.5) / worstS.total) * 100);
+            worstText = `${worstP ? worstP.name : byWorst[0][0]} (${worstS.wrong} wrong • ${worstPct}%)`;
+          }
+          return `
+            <div class="rounded-2xl p-4 bg-[#0a2018]/80 border border-[#e5b85c]/25 flex flex-col gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full overflow-hidden border border-[#e5b85c] shrink-0">${getAvatarHTML(p.id)}</div>
+                <span class="font-serif-display text-lg font-bold text-[#f8f1e1]">${p.name}</span>
+              </div>
+              <div class="text-xs flex flex-col gap-1">
+                <div class="text-[#6ee7b7]"><span class="font-bold">🌟 Knew best:</span> ${bestText}</div>
+                <div class="text-red-300"><span class="font-bold">😅 Struggled most with:</span> ${worstText}</div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+      setView('podium');
+    }
+
+    function confirmResetGame() {
+      clearInterval(gameTimerInterval);
+      clearInterval(timerInterval);
+      gameStarted = false;
+      gameTimeRemaining = (state.gameDurationMinutes || 30) * 60;
+      state.turnIndex = 0;
+      state.askedIds = [];
+      state.bonusActive = false;
+      state.scores = { vickie: 0, olivia: 0, darcy: 0, rose: 0, steve: 0 };
+      state.stats = {};
+      saveState();
+      renderSetup();
+    }
+
+    // Manage Modal
+    function openManageModal(personId) {
+      if (personId) managePersonId = personId;
+      renderManageModal();
+      document.getElementById('manage-modal').classList.remove('hidden');
+    }
+    function closeManageModal() { document.getElementById('manage-modal').classList.add('hidden'); }
+    function renderManageModal() {
+      document.getElementById('manage-tabs').innerHTML = PEOPLE_META.map(p => `
+        <button onclick="quiz.setManagePerson('${p.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${p.id === managePersonId ? 'btn-gold' : 'btn-subtle'}">${p.name}</button>
+      `).join('');
+      document.getElementById('manage-person-title').textContent = getPerson(managePersonId).name;
+      document.getElementById('manage-avatar-preview').innerHTML = getAvatarHTML(managePersonId);
+      const qs = state.questions[managePersonId] || [];
+      document.getElementById('manage-q-list').innerHTML = qs.map((q, idx) => `
+        <div class="rounded-2xl p-3 bg-[#0a2018]/75 border border-[#e5b85c]/20 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-xs">
+          <span class="sm:col-span-2 font-bold text-[#f7d98e]">${q.topic}</span>
+          <input value="${escapeAttr(q.q)}" onchange="quiz.updateQ('${managePersonId}', ${idx}, 'q', this.value)"
+            class="sm:col-span-6 px-2.5 py-1.5 rounded-lg bg-[#123326] border border-white/15 text-[#f8f1e1]" />
+          <input value="${escapeAttr(q.a)}" onchange="quiz.updateQ('${managePersonId}', ${idx}, 'a', this.value)"
+            class="sm:col-span-4 px-2.5 py-1.5 rounded-lg bg-[#123326] border border-[#e5b85c]/30 text-[#f7d98e] font-bold" />
+        </div>`).join('');
+    }
+    function setManagePerson(pid) { managePersonId = pid; renderManageModal(); }
+    function updateQ(pid, idx, field, val) {
+      state.questions[pid][idx][field] = val;
+      saveState();
+      renderLeaderboard();
+    }
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.photos[managePersonId] = reader.result;
+        saveState();
+        renderManageModal();
+        renderCurrentView();
+      };
+      reader.readAsDataURL(file);
+    }
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'christmas-family-quiz.json';
+      a.click();
+    }
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = Object.assign(loadState(), JSON.parse(reader.result));
+          saveState();
+          renderManageModal();
+          renderCurrentView();
+        } catch (err) {}
+      };
+      reader.readAsText(file);
+    }
+
+    // ============================================================
+    // PLAYER / PHONE APP
+    // ============================================================
+    let myPlayerId = null;
+    let pvLockedQuestion = '';
+    let pvBC = null;
+    let latestSnap = null;
+
+    function sendToHost(msg) {
+      if (pvBC) pvBC.postMessage(msg);
+      if (hostConn && hostConn.open) hostConn.send(msg);
+    }
+
+    function initPlayerApp(room) {
+      document.getElementById('host-app').classList.add('hidden');
+      document.getElementById('player-app').classList.remove('hidden');
+
+      pvBC = ('BroadcastChannel' in window) ? new BroadcastChannel('xmas_quiz_' + room) : null;
+      if (pvBC) pvBC.onmessage = e => {
+        if (e.data && e.data.type === 'STATE') onPlayerState(e.data.payload);
+      };
+
+      try {
+        const p = new Peer();
+        p.on('open', () => {
+          hostConn = p.connect('xmas-quiz-' + room.toLowerCase());
+          hostConn.on('open', () => {
+            document.getElementById('pv-conn-dot').className = 'w-2 h-2 rounded-full bg-emerald-400';
+            document.getElementById('pv-conn-text').textContent = 'Connected to Host';
+            sendToHost({ type: 'REQUEST_STATE' });
+            if (myPlayerId) sendToHost({ type: 'JOIN', playerId: myPlayerId });
+          });
+          hostConn.on('data', data => {
+            if (data && data.type === 'STATE') onPlayerState(data.payload);
+          });
+        });
+      } catch (e) {}
+
+      renderPlayerPicker([]);
+      if (pvBC) {
+        document.getElementById('pv-conn-dot').className = 'w-2 h-2 rounded-full bg-emerald-400';
+        document.getElementById('pv-conn-text').textContent = 'Synced (Wi-Fi / Tab)';
+        sendToHost({ type: 'REQUEST_STATE' });
+      }
+    }
+
+    function renderPlayerPicker(connectedIds) {
+      const tickedIds = (latestSnap && Array.isArray(latestSnap.activePlayerIds))
+        ? latestSnap.activePlayerIds
+        : state.activePlayerIds;
+      const list = PEOPLE_META.filter(p => !p.isHost && tickedIds.includes(p.id));
+      document.getElementById('pv-player-grid').innerHTML = list.map(p => {
+        const taken = connectedIds.includes(p.id);
+        return `
+          <button onclick="playerApp.claim('${p.id}')" class="rounded-2xl p-4 bg-[#0a2018]/85 border ${taken ? 'border-emerald-400/50' : 'border-[#e5b85c]/30'} flex flex-col items-center gap-2 cursor-pointer hover:border-[#f7d98e]">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-[#e5b85c]">${getAvatarHTML(p.id)}</div>
+            <div class="font-bold text-base text-[#f8f1e1]">${p.name}</div>
+            ${taken ? '<span class="text-[10px] text-[#6ee7b7] font-bold">Already taken</span>' : '<span class="text-[10px] text-[#f7d98e]">Tap to join</span>'}
+          </button>`;
+      }).join('');
+    }
+
+    function onPlayerState(snap) {
+      latestSnap = snap;
+      if (!myPlayerId) {
+        renderPlayerPicker(snap.connectedIds || []);
+        return;
+      }
+      document.getElementById('pv-pick-player').classList.add('hidden');
+      document.getElementById('pv-active-area').classList.remove('hidden');
+
+      const me = getPerson(myPlayerId);
+      const scores = snap.scores || {};
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const myRank = Math.max(1, sorted.findIndex(([id]) => id === myPlayerId) + 1);
+      document.getElementById('pv-me-avatar').innerHTML = getAvatarHTML(myPlayerId);
+      document.getElementById('pv-me-name').textContent = me.name;
+      document.getElementById('pv-me-score').textContent = `${scores[myPlayerId] || 0} pts • Rank #${myRank}`;
+
+      const waitEl = document.getElementById('pv-waiting');
+      const cpEl = document.getElementById('pv-choose-person');
+      const ctEl = document.getElementById('pv-choose-topic');
+      const qEl = document.getElementById('pv-question');
+      const sitEl = document.getElementById('pv-sitout');
+      const resEl = document.getElementById('pv-result');
+      [waitEl, cpEl, ctEl, qEl, sitEl, resEl].forEach(el => el.classList.add('hidden'));
+
+      if (snap.phase === 'select-person' && snap.chooserId === myPlayerId) {
+        cpEl.classList.remove('hidden');
+        document.getElementById('pv-choose-person-grid').innerHTML = (snap.peopleOptions || []).map(o => `
+          <button ${o.isSelf || o.left === 0 ? 'disabled' : `onclick="playerApp.selectSubject('${o.id}')"`}
+            class="rounded-2xl p-3 bg-[#0a2018] border ${o.isSelf || o.left === 0 ? 'opacity-35 border-white/10' : 'border-[#e5b85c]/40 cursor-pointer'} flex flex-col items-center gap-1.5">
+            <div class="w-12 h-12 rounded-full overflow-hidden border border-[#e5b85c]">${getAvatarHTML(o.id)}</div>
+            <div class="font-bold text-sm">${o.name}</div>
+            <div class="text-[10px] text-[#f7d98e]">${o.isSelf ? 'You' : `${o.left} left`}</div>
+          </button>`).join('');
+      } else if (snap.phase === 'select-topic' && snap.chooserId === myPlayerId) {
+        ctEl.classList.remove('hidden');
+        document.getElementById('pv-choose-topic-title').textContent = `Pick a topic about ${snap.subjectName}`;
+        document.getElementById('pv-choose-topic-grid').innerHTML = (snap.topicOptions || []).map(t => `
+          <button ${t.left === 0 ? 'disabled' : `onclick="playerApp.selectTopic('${t.id}')"`}
+            class="rounded-2xl p-4 burgundy-card flex items-center justify-between ${t.left === 0 ? 'opacity-40' : 'cursor-pointer'}">
+            <span class="font-bold text-base">${t.icon} ${t.id}</span>
+            <span class="text-xs font-extrabold text-[#f7d98e]">${t.left} left</span>
+          </button>`).join('');
+      } else if (snap.phase === 'question') {
+        if (snap.subjectId === myPlayerId) {
+          sitEl.classList.remove('hidden');
+        } else {
+          qEl.classList.remove('hidden');
+          document.getElementById('pv-q-badge').textContent = snap.chooserId === myPlayerId ? 'Your Question!' : 'Ready to Answer • Bonus Points!';
+          document.getElementById('pv-q-timer').textContent = `${snap.timerSeconds || 0}s`;
+          document.getElementById('pv-q-text').textContent = snap.questionText;
+          const isLocked = pvLockedQuestion === snap.questionText;
+          document.getElementById('pv-answer-form').classList.toggle('hidden', isLocked);
+          document.getElementById('pv-answer-locked').classList.toggle('hidden', !isLocked);
+        }
+      } else if (snap.phase === 'results' && snap.lastResults && snap.lastResults[myPlayerId]) {
+        const r = snap.lastResults[myPlayerId];
+        resEl.classList.remove('hidden');
+        document.getElementById('pv-res-emoji').textContent = r.status === 'Correct' ? '🎉' : r.status === 'Almost' ? '✨' : '😅';
+        document.getElementById('pv-res-status').textContent = r.status === 'Correct' ? 'Correct!' : r.status === 'Almost' ? 'Almost!' : 'Not quite';
+        document.getElementById('pv-res-pts').textContent = `+${r.pts} pts`;
+        document.getElementById('pv-res-official').textContent = snap.officialAnswer || '';
+        document.getElementById('pv-res-rank').textContent = `Current Rank: #${myRank} (${scores[myPlayerId] || 0} pts)`;
+      } else {
+        waitEl.classList.remove('hidden');
+        document.getElementById('pv-wait-emoji').textContent = snap.phase === 'podium' ? '🎄' : '⏳';
+        document.getElementById('pv-wait-title').textContent = snap.phase === 'podium' ? 'Merry Christmas!' : 'Waiting for your turn...';
+        document.getElementById('pv-wait-sub').textContent = snap.phase === 'podium'
+          ? 'Game complete! Check the main screen for the final podium.'
+          : snap.phase === 'select-topic'
+          ? `${snap.chooserName} is picking a topic about ${snap.subjectName}. Hang tight!`
+          : `It's ${snap.chooserName}'s turn to choose. Your phone will light up when it's your turn!`;
+      }
+    }
+
+    window.playerApp = {
+      claim(pid) {
+        myPlayerId = pid;
+        const me = getPerson(pid);
+        document.getElementById('pv-pick-player').classList.add('hidden');
+        document.getElementById('pv-active-area').classList.remove('hidden');
+        document.getElementById('pv-me-avatar').innerHTML = getAvatarHTML(pid);
+        document.getElementById('pv-me-name').textContent = me ? me.name : pid;
+        document.getElementById('pv-me-score').textContent = '0 pts • Joining...';
+
+        sendToHost({ type: 'JOIN', playerId: pid });
+        if (latestSnap) {
+          onPlayerState(latestSnap);
+        } else {
+          // Immediately show a friendly waiting screen while PeerJS/BroadcastChannel finishes syncing
+          ['pv-choose-person', 'pv-choose-topic', 'pv-question', 'pv-sitout', 'pv-result'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+          });
+          document.getElementById('pv-waiting').classList.remove('hidden');
+          document.getElementById('pv-wait-emoji').textContent = '📡';
+          document.getElementById('pv-wait-title').textContent = 'Connected as ' + (me ? me.name : pid) + '!';
+          document.getElementById('pv-wait-sub').textContent = 'Waiting for the Host screen to sync your turn...';
+        }
+      },
+      switchPlayer() {
+        myPlayerId = null;
+        document.getElementById('pv-active-area').classList.add('hidden');
+        document.getElementById('pv-pick-player').classList.remove('hidden');
+      },
+      selectSubject(id) { sendToHost({ type: 'SELECT_SUBJECT', subjectId: id }); },
+      selectTopic(id) { sendToHost({ type: 'SELECT_TOPIC', topicId: id }); },
+      submitAnswer() {
+        const val = document.getElementById('pv-answer-input').value.trim();
+        if (!val || !latestSnap) return;
+        pvLockedQuestion = latestSnap.questionText;
+        document.getElementById('pv-locked-text').textContent = `You answered: "${val}"`;
+        document.getElementById('pv-answer-input').value = '';
+        sendToHost({ type: 'SUBMIT_ANSWER', playerId: myPlayerId, text: val });
+        onPlayerState(latestSnap);
+      }
+    };
+
+    window.quiz = {
+      togglePlayerActive, startGame, backToSetup, setGameDuration, renderPodium,
+      pickPerson, backToPeople, pickTopic,
+      cancelQuestionToTopic, toggleBonusRound, revealPlayerAnswers, revealAnswer, toggleCorrect,
+      updateTypedAnswer,
+      awardPointsAndShowResults, nextTurn, confirmResetGame,
+      openManageModal, closeManageModal, setManagePerson, updateQ,
+      handlePhotoUpload, exportData, importData,
+      openQrModal, closeQrModal, updateQrBaseUrl, copyJoinLink, openPlayerTab
+    };
+
+    // Snowflakes + Boot
+    function loadBannerCarousel() {
+      const track = document.getElementById('banner-carousel-track');
+      if (!track) return;
+
+      const extensions = ['jpg', 'jpeg', 'png', 'webp'];
+      const foundImages = [];
+      let index = 1;
+      let extIndex = 0;
+      let consecutiveMisses = 0;
+      const MAX_CONSECUTIVE_MISSES = 2;
+
+      function renderTrack() {
+        if (foundImages.length === 0) {
+          track.style.animation = 'none';
+          track.style.width = '100%';
+          track.innerHTML = `<div class="w-full py-10 px-6 text-center text-sm text-[#f7d98e]/80 font-semibold">
+            Save your banner photos as <code>banner1.jpg</code>, <code>banner2.jpg</code>, etc. in the same folder as <code>index.html</code>
+          </div>`;
+          return;
+        }
+
+        // Duplicate the sequence so the marquee loops seamlessly at -50%
+        const buildSlides = () => foundImages.map(src => `
+          <div class="shrink-0 h-36 sm:h-48 md:h-56 px-1.5 flex items-center">
+            <img src="${src}" alt="Yoxall Family Christmas Banner"
+              class="h-full w-auto max-w-none object-cover rounded-xl border border-[#e5b85c]/30 shadow-md block" />
+          </div>
+        `).join('');
+
+        let repeatCount = 1;
+        while (foundImages.length * repeatCount < 4) repeatCount++;
+        let halfHtml = '';
+        for (let i = 0; i < repeatCount; i++) halfHtml += buildSlides();
+
+        track.innerHTML = halfHtml + halfHtml;
+        track.style.width = 'max-content';
+        const duration = Math.max(18, foundImages.length * repeatCount * 7);
+        track.style.animation = `bannerScroll ${duration}s linear infinite`;
+      }
+
+      function tryNext() {
+        if (consecutiveMisses >= MAX_CONSECUTIVE_MISSES || index > 50) {
+          renderTrack();
+          return;
+        }
+        const candidate = `banner${index}.${extensions[extIndex]}`;
+        const probe = new Image();
+        probe.onload = () => {
+          foundImages.push(candidate);
+          consecutiveMisses = 0;
+          index++;
+          extIndex = 0;
+          tryNext();
+        };
+        probe.onerror = () => {
+          extIndex++;
+          if (extIndex >= extensions.length) {
+            extIndex = 0;
+            index++;
+            consecutiveMisses++;
+          }
+          tryNext();
+        };
+        probe.src = candidate;
+      }
+
+      tryNext();
+    }
+
+    function spawnSnow() {
+      const layer = document.getElementById('snow-layer');
+      for (let i = 0; i < 18; i++) {
+        const s = document.createElement('div');
+        s.className = 'snowflake';
+        s.textContent = '❄';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.fontSize = (8 + Math.random() * 10) + 'px';
+        s.style.animationDuration = (8 + Math.random() * 10) + 's';
+        s.style.animationDelay = Math.random() * 8 + 's';
+        layer.appendChild(s);
+      }
+    }
+
+    window.onload = function () {
+      spawnSnow();
+      loadBannerCarousel();
+      if (urlParams.get('role') === 'player') {
+        initPlayerApp(roomCode);
+      } else {
+        initHostSync();
+        setGameDuration(state.gameDurationMinutes || 30);
+        renderSetup();
+      }
+    };
+  </script>
+</body>
+</html>
